@@ -23,6 +23,7 @@ dependencies = [
 data = [
     "gdown",
     "openpyxl",
+    "langdetect",
 ]
 nlp = [
     "torch",

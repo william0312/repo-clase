@@ -15,14 +15,16 @@ Los archivos se versionan de forma congelada: cada descarga se verifica con SHA-
 |---|---|
 | `scripts/data_acquisition/main.py` | Descarga los insumos desde Google Drive, verifica SHA-256, descomprime los ZIP y carga los corpus en DataFrames. |
 | `scripts/data_acquisition/main.py --resumen` | Imprime dimensiones, distribución por edición y distribución de etiquetas. |
+| `scripts/preprocessing/main.py` | Normaliza el texto, aplica las exclusiones auditadas y escribe el corpus analítico y TASS en `data/processed/`. |
+| `scripts/eda/main.py` | Calcula los estadísticos del reporte y guarda las figuras en `docs/data/figures/`. |
 
 Comandos:
 
 ```bash
-pip install gdown openpyxl pandas
+pip install gdown openpyxl pandas langdetect matplotlib seaborn scikit-learn
 python scripts/data_acquisition/main.py --data-dir data/raw
-python scripts/data_acquisition/main.py --data-dir data/raw --resumen
-python scripts/data_acquisition/main.py --solo corpus_completo corpus_etiquetado
+python scripts/preprocessing/main.py
+python scripts/eda/main.py
 ```
 
 El script falla de forma explícita si un archivo descargado no coincide con el checksum registrado, de modo que una versión alterada nunca pasa desapercibida.
@@ -54,19 +56,25 @@ El script falla de forma explícita si un archivo descargado no coincide con el 
 
 ### Base de datos de destino
 
-No se utiliza un motor de base de datos. El destino es el sistema de archivos local (`data/raw/`) y, para las etapas posteriores, un conjunto analítico en formato tabular (Parquet/CSV) que se derivará de estos insumos. La carpeta `data/` no se versiona en Git; se reconstruye con el script de adquisición.
+No se utiliza un motor de base de datos. El destino es el sistema de archivos local. `data/raw/` guarda los insumos congelados y `data/processed/` los CSV del corpus analítico (`corpus_analitico.csv`), de TASS (`tass.csv`), de los comentarios que no entraron a la partición (`fuera_de_particion.csv`) y de las exclusiones. Esas carpetas no se versionan: se reconstruyen con los scripts. Las figuras del reporte sí se versionan, en `docs/data/figures/`.
 
 ## Procedimientos de transformación y limpieza
 
-La limpieza documentada en el análisis exploratorio sigue estos pasos:
+La implementación está en `src/rockalparque/` y se ejecuta con `scripts/preprocessing/main.py`. Las fechas se toman siempre de `dataframe_df.xlsx`: en `Con_etiqueta.xlsx` vienen enmascaradas (`##########`) y en `Sin_etiqueta.xlsx` están mezcladas con el mismo enmascaramiento.
 
-1. Normalización de texto: decodificación de entidades HTML, colapso de espacios y eliminación de extremos.
-2. Eliminación de comentarios vacíos (1 registro).
-3. Eliminación de repeticiones inmediatas: mismo video, autor y texto dentro de una ventana de 5 minutos (4 registros).
-4. Eliminación de un comentario en otro idioma sin contenido analizable en español.
-5. Eliminación de URL (14 registros); se conservan menciones y hashtags.
-6. Detección de idioma y verificación de registros en inglés.
+El corpus analítico es la partición ya congelada, es decir la unión de la muestra etiquetada y los comentarios sin etiqueta. Los 158 comentarios del corpus completo que no están en ninguno de esos dos archivos se guardan aparte (`fuera_de_particion.csv`) y no entran al análisis. No hay una regla de idioma que los recupere: 100 pertenecen a un solo video y 85 se detectan como español. El detalle está en el reporte.
 
-Como resultado, el corpus analítico queda en 2.530 comentarios, de los cuales 580 conservan etiqueta humana tras la depuración y 1.951 se clasifican con el modelo ajustado.
+Sobre los 2.548 comentarios de la partición:
+
+1. Normalizar el texto: decodificar entidades HTML, reemplazar espacios duros y colapsar blancos. Se conserva el uso de mayúsculas.
+2. Quitar URLs. Se conservan el resto del comentario, las menciones y los hashtags. Si después de quitar la URL no queda texto, el registro sale (2 comentarios que eran solo un enlace). Otros 12 comentarios tenían URL y texto: se quedan, sin el enlace.
+3. Eliminar el comentario vacío (1 registro).
+4. Eliminar la repetición del mismo video, autor y texto publicada dentro de los cinco minutos siguientes (3 registros). Se conserva la más antigua. Una cuarta repetición idéntica, 14 días después, se marca en `repeticion_tardia` y se conserva.
+5. Construir `texto_tfidf` (minúsculas, sin menciones ni puntuación) para la línea base posterior, y rasgos de superficie: largo, palabras, emojis, signos, menciones, hashtags y proporción de mayúsculas.
+6. Detectar idioma con `langdetect` (semilla fija). Por debajo de 25 caracteres el idioma queda como indeterminado.
+
+Ningún comentario de la muestra etiquetada sale en estos pasos. El corpus analítico queda en **2.542 comentarios: 586 con etiqueta humana y 1.956 sin etiqueta**. El project charter estimaba 2.530 y 580 etiquetas; esa cifra correspondía a una depuración anterior que no está en el repositorio. El conteo reproducible es el de este script.
+
+En TASS se aplica la misma normalización. Un tuit está a la vez en `train` (etiqueta `P`) y en `dev` (etiqueta `NEU`); se retira la copia de `dev` para que no se filtre en la evaluación. Otro id aparece dos veces en `train` con textos distintos y se conservan las dos filas, marcadas en `id_colision`. TASS queda en 7.244 tuits.
 
 

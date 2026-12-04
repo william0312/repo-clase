@@ -3,6 +3,8 @@
 env_vars*
 credentials*
 **/build/*
+.venv/
 
-# Datos (se reconstruyen con scripts/data_acquisition/main.py)
+# Datos (se reconstruyen con los scripts de adquisición y preprocesamiento)
 data/raw/
+data/processed/

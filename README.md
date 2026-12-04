@@ -35,7 +35,7 @@ src/                        Código fuente del proyecto (paquete Python)
 | Fase TDSP | Estado |
 |---|---|
 | Entendimiento del negocio | Completo — semana 1 |
-| Entendimiento y preparación de datos | En curso — semana 1 |
+| Entendimiento y preparación de datos | Completo — semana 2 |
 | Modelado | Pendiente |
 | Despliegue | Pendiente |
 | Aceptación | Pendiente |
@@ -61,10 +61,10 @@ El proyecto usa cuatro insumos de datos, todos versionados de forma congelada en
 Se descargan y verifican con:
 
 ```bash
-pip install gdown openpyxl pandas
+pip install gdown openpyxl pandas langdetect matplotlib seaborn scikit-learn
 python scripts/data_acquisition/main.py --data-dir data/raw --resumen
-# solo TASS:
-python scripts/data_acquisition/main.py --data-dir data/raw --solo tass_2020
+python scripts/preprocessing/main.py
+python scripts/eda/main.py
 ```
 
 Los archivos no se versionan en Git (`data/` está en `.gitignore`): se reconstruyen con ese script y cada descarga se valida contra un SHA-256 registrado. Así el repositorio no duplica datos de terceros ni comentarios de usuarios, y cualquier persona obtiene exactamente las mismas versiones.

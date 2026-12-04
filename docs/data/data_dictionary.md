@@ -41,7 +41,7 @@ Distribución: 169 comentarios de 2023, 196 de 2024 y 221 de 2025. Etiquetas: `P
 
 Criterio de anotación: `P` expresa aprobación, satisfacción o valoración favorable; `N` expresa rechazo, crítica o valoración desfavorable; `NEU` corresponde a comentarios informativos, preguntas o menciones sin carga valorativa clara.
 
-> Nota: en esta hoja las columnas de fecha están almacenadas como texto, por lo que deben convertirse con `pd.to_datetime(..., errors="coerce")` antes de cualquier análisis temporal.
+> Nota: en esta hoja las fechas están enmascaradas con el texto `##########`. No se pueden parsear. El preprocesamiento recupera `Fecha_Video` y `Fecha_Comentario` desde `dataframe_df.xlsx`, uniendo por `Comentario_ID`.
 
 ## Base de datos 3 — Comentarios sin etiqueta (`Sin_etiqueta.xlsx`)
 
@@ -52,13 +52,15 @@ Criterio de anotación: `P` expresa aprobación, satisfacción o valoración fav
 | `Año_Edición` | Edición del festival | int | 2023, 2024, 2025 | Corpus completo |
 | `Video_ID` | Identificador del video | str | 11 caracteres | Corpus completo |
 | `Video` | Título del video | str | Texto libre | Corpus completo |
-| `Fecha_Video` | Fecha del video | str | Fecha en formato local | Corpus completo |
+| `Fecha_Video` | Fecha del video | str | Fecha en formato local o `##########` | Corpus completo |
 | `Comentario_ID` | Identificador del comentario | str | Único | Corpus completo |
 | `Autor` | Identificador público del autor | str | `@usuario` | Corpus completo |
 | `Comentario` | Texto del comentario | str | Texto libre; 1 nulo | Corpus completo |
-| `Fecha_Comentario` | Fecha del comentario | str | Fecha en formato local | Corpus completo |
+| `Fecha_Comentario` | Fecha del comentario | str | Fecha en formato local o `##########` | Corpus completo |
 | `Likes` | Me gusta del comentario | int | ≥ 0 | Corpus completo |
-| `Idioma_Detectado` | Idioma detectado automáticamente | str | `Español`, `Inglés`, `Portugués`, otros | `langdetect` |
+| `Idioma_Detectado` | Idioma anotado en el archivo | str | `Español`, `Español (con regionalismos colombianos)`, `Solo emojis/símbolos`, `Inglés`, `Sin texto` | Revisión previa, no es la salida de `langdetect` |
+
+> Nota: parte de las fechas de esta hoja también está enmascarada. La fecha de análisis sale del corpus completo.
 
 ## Base de datos 4 — TASS 2020 (`Task1-train-dev.zip` → `tass/`)
 
@@ -86,12 +88,21 @@ El campo `split` y `pais` se agregan al cargar; no están en el archivo original
 | `NEU` | `NEU` | Neutro |
 | `N` | `N` | Negativo |
 
-## Variables derivadas previstas
+## Columnas que produce el preprocesamiento
+
+Salen en `data/processed/corpus_analitico.csv`. La etiqueta humana sigue en `categoria` y solo está llena en las 586 filas de la muestra.
 
 | Variable | Definición | Uso |
 |---|---|---|
-| `texto_normalizado` | Texto tras limpieza (minúsculas, sin URL ni caracteres especiales) | TF-IDF + SVM |
-| `texto_robertuito` | Texto tras normalización de menciones, hashtags y emojis | RoBERTuito |
-| `polaridad_final` | Etiqueta humana o predicción del modelo | Corpus analítico |
-| `fuente` | `Humana` o `RoBERTuito` | Trazabilidad de la etiqueta |
-| `prob_P`, `prob_NEU`, `prob_N` | Probabilidad estimada por clase | Indicadores agregados |
+| `texto_normalizado` | Texto con HTML decodificado, blancos colapsados y URL eliminadas. Conserva mayúsculas, menciones, hashtags y emojis | RoBERTa / RoBERTuito y el análisis exploratorio |
+| `texto_tfidf` | Minúsculas, sin menciones ni puntuación | Línea base TF-IDF + SVM |
+| `fuente_etiqueta` | `humana` o `sin_etiqueta` | Separa la muestra anotada del resto |
+| `idioma` | Código de `langdetect`, o `indeterminado` si el texto tiene menos de 25 caracteres | Diagnóstico de idioma |
+| `n_caracteres`, `n_palabras` | Largo del texto normalizado | Exploración y ranking |
+| `n_emojis`, `n_exclamaciones`, `n_interrogaciones` | Conteos sobre el texto ya normalizado, antes de pasar a minúsculas | Ranking de rasgos de superficie |
+| `n_menciones`, `n_hashtags`, `tenia_url` | Presencia de marcas de red social y de un enlace ya retirado | Exploración |
+| `ratio_mayusculas` | Proporción de letras en mayúscula | Ranking |
+| `solo_simbolos` | El texto no tiene letras | Emojis y símbolos |
+| `repeticion_tardia` | Mismo video, autor y texto, repetido después de cinco minutos | Auditoría; la fila se conserva |
+
+En TASS (`data/processed/tass.csv`) se agregan `texto_normalizado`, `texto_tfidf` e `id_colision`. `polaridad_final` y las probabilidades por clase se calculan en la fase de modelado, cuando exista la predicción.
