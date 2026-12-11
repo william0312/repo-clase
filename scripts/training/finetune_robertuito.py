@@ -12,6 +12,10 @@ Uso:
     python scripts/training/finetune_robertuito.py --data-dir data/raw --etapas tass
 
 Requiere GPU para tiempos razonables; funciona en CPU pero es lento.
+
+Estado: script no ejecutado en la entrega de la fase 3. Las métricas del reporte
+provienen de la corrida del notebook del proyecto; al ejecutarlo se pueden
+reemplazar por una corrida reproducible desde el repositorio.
 """
 
 from __future__ import annotations

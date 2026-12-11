@@ -8,3 +8,6 @@ credentials*
 # Datos (se reconstruyen con los scripts de adquisición y preprocesamiento)
 data/raw/
 data/processed/
+
+# Empaquetado
+*.egg-info/

@@ -65,6 +65,8 @@ Exactitud, F1 macro (métrica principal), F1 ponderado, precisión y recall macr
 | **NEU** | 37 | 61 | 22 |
 | **P** | 52 | 95 | 180 |
 
+**Nota sobre la partición de TASS.** El script de entrenamiento lee los TSV crudos (7.245 filas: 4.802 de `train` y 2.443 de `dev`). El preprocesamiento de la semana 2 retira un duplicado entre `train` y `dev`, por lo que `data_summary.md` reporta 7.244 (4.802 y 2.442). La diferencia es de un registro y no altera las conclusiones.
+
 ### Artefactos
 
 Los resultados completos (incluidas precisiones, recalls, soportes y matrices) se generan con:

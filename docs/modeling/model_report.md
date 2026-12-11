@@ -4,11 +4,11 @@
 
 El modelo final es **RoBERTuito ajustado en dos etapas**: primero con el corpus TASS 2020 y luego con la muestra etiquetada del dominio (Rock al Parque). Sobre el conjunto de prueba del dominio alcanza **81,90 % de exactitud y F1 macro de 0,7588** (N = 0,7451; NEU = 0,6000; P = 0,9313), frente a **0,4875 de F1 macro** del mejor baseline lineal. La mejora de 27 puntos porcentuales justifica el costo computacional del Transformer.
 
-Con el modelo se clasificó el corpus completo (2.530 comentarios). La distribución del sentimiento no presenta diferencias estadísticamente significativas entre las ediciones 2023, 2024 y 2025: χ²(4) = 4,4373, p = 0,3501, V de Cramér = 0,0296.
+Con el modelo se clasificó el corpus completo (2.542 comentarios en la versión reproducible del repositorio). La distribución del sentimiento no presenta diferencias estadísticamente significativas entre las ediciones 2023, 2024 y 2025: χ²(4) = 4,4373, p = 0,3501, V de Cramér = 0,0296.
 
 ## Descripción del Problema
 
-El proyecto busca comparar la recepción digital de las ediciones 2023, 2024 y 2025 de Rock al Parque a partir de comentarios públicos de YouTube, para aportar a IDARTES una fuente complementaria de evidencia sobre la valoración del festival. El problema analítico es una clasificación supervisada de texto en tres clases —Negativo (N), Neutro (NEU) y Positivo (P)— con un corpus de dominio pequeño (586 comentarios etiquetados) y un corpus externo grande pero de otro dominio (TASS 2020, 7.245 tuits).
+El proyecto busca comparar la recepción digital de las ediciones 2023, 2024 y 2025 de Rock al Parque a partir de comentarios públicos de YouTube, para aportar a IDARTES una fuente complementaria de evidencia sobre la valoración del festival. El problema analítico es una clasificación supervisada de texto en tres clases —Negativo (N), Neutro (NEU) y Positivo (P)— con un corpus de dominio pequeño (586 comentarios etiquetados) y un corpus externo grande pero de otro dominio (TASS 2020, 7.244 tuits).
 
 Las dificultades centrales son el desbalance de clases, los comentarios muy breves con emojis y jerga, y la ambigüedad de la clase neutra.
 
@@ -63,7 +63,9 @@ Ambos conjuntos se reservaron antes de cualquier ajuste; las transformaciones y 
 
 ### Aplicación al corpus completo
 
-El modelo clasificó 1.951 comentarios sin etiqueta humana, que sumados a los 586 etiquetados conforman el corpus analítico de 2.530 comentarios:
+El modelo clasificó 1.956 comentarios sin etiqueta humana, que sumados a los 586 etiquetados conforman el corpus analítico de 2.542 comentarios:
+
+Distribución reportada por la corrida del notebook (corpus de 2.530; el del repositorio es 2.542):
 
 | Edición | n | % P | % NEU | % N |
 |---|---|---|---|---|
@@ -95,6 +97,19 @@ El modelo clasificó 1.951 comentarios sin etiqueta humana, que sumados a los 58
 - **Características:** `python scripts/features/main.py --data-dir data/raw`.
 - **Semillas fijas** (`random_state=42`) y versiones congeladas del corpus verificadas por SHA-256.
 - La corrida del modelo final se ejecutó en Google Colab con GPU; el notebook del proyecto registra los resultados y las curvas de entrenamiento.
+
+## Trazabilidad de las cifras
+
+Hay dos versiones del corpus en juego y conviene no confundirlas:
+
+| Versión | Comentarios | Etiquetados | Origen |
+|---|---|---|---|
+| Notebook de modelado | 2.530 | 580 | Depuración manual anterior a la semana 2 |
+| Repositorio (reproducible) | 2.542 | 586 | `scripts/preprocessing/main.py` de la semana 2 |
+
+- Las **métricas del modelo final** (81,90 % / 0,7588) provienen de la corrida del notebook sobre el corpus de 2.530 y un test reservado de 116 comentarios.
+- Las **métricas del baseline** (`baseline_models.md`) son reproducibles desde este repositorio y se calculan sobre los 586 comentarios etiquetados.
+- El script `finetune_robertuito.py` reproduce el entrenamiento, pero **no se ejecutó en esta entrega**: requiere GPU y no hay pesos entrenados versionados. Por eso las cifras del Transformer no se presentan como reproducibles todavía.
 
 ## Referencias
 
