@@ -26,6 +26,7 @@ docs/
   deployment/               Documentación del despliegue
   acceptance/               Informe de salida
 data/                       Datos locales (no versionados; se reconstruyen)
+reports/                    Métricas de los experimentos de modelado
 scripts/                    Scripts ejecutables por etapa
 src/                        Código fuente del proyecto (paquete Python)
 ```
@@ -36,7 +37,7 @@ src/                        Código fuente del proyecto (paquete Python)
 |---|---|
 | Entendimiento del negocio | Completo — semana 1 |
 | Entendimiento y preparación de datos | Completo — semana 2 |
-| Modelado | Pendiente |
+| Modelado y extracción de características | Completo — fase 3 |
 | Despliegue | Pendiente |
 | Aceptación | Pendiente |
 
@@ -65,6 +66,8 @@ pip install gdown openpyxl pandas langdetect matplotlib seaborn scikit-learn
 python scripts/data_acquisition/main.py --data-dir data/raw --resumen
 python scripts/preprocessing/main.py
 python scripts/eda/main.py
+python scripts/features/main.py --data-dir data/raw
+python scripts/training/main.py --data-dir data/raw
 ```
 
 Los archivos no se versionan en Git (`data/` está en `.gitignore`): se reconstruyen con ese script y cada descarga se valida contra un SHA-256 registrado. Así el repositorio no duplica datos de terceros ni comentarios de usuarios, y cualquier persona obtiene exactamente las mismas versiones.
