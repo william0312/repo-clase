@@ -38,7 +38,7 @@ src/                        Código fuente del proyecto (paquete Python)
 | Entendimiento del negocio | Completo — semana 1 |
 | Entendimiento y preparación de datos | Completo — semana 2 |
 | Modelado y extracción de características | Completo — fase 3 |
-| Despliegue | Pendiente |
+| Despliegue | Prototipo local — fase 4 |
 | Aceptación | Pendiente |
 
 ## Equipo
@@ -68,7 +68,11 @@ python scripts/preprocessing/main.py
 python scripts/eda/main.py
 python scripts/features/main.py --data-dir data/raw
 python scripts/training/main.py --data-dir data/raw
+python scripts/deployment/clasificar.py "excelente noche increíble me encantó el concierto"
+python scripts/deployment/servir.py
 ```
+
+El servicio de la fase 4 carga el artefacto ya versionado en `models/`. La documentación de infraestructura, código y uso está en `docs/deployment/deploymentdoc.md`.
 
 Los archivos no se versionan en Git (`data/` está en `.gitignore`): se reconstruyen con ese script y cada descarga se valida contra un SHA-256 registrado. Así el repositorio no duplica datos de terceros ni comentarios de usuarios, y cualquier persona obtiene exactamente las mismas versiones.
 

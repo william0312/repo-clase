@@ -1,0 +1,19 @@
+{
+  "nombre": "tfidf-logreg-tass",
+  "descripcion": "TF-IDF (unigramas y bigramas) y regresión logística balanceada, entrenada con TASS 2020. Es el modelo operativo del prototipo; RoBERTuito sigue siendo el modelo analítico de la fase 3.",
+  "n_train": 7245,
+  "vocabulario": 7387,
+  "max_features": 50000,
+  "clases": [
+    "N",
+    "NEU",
+    "P"
+  ],
+  "entrenado_en": "2026-12-16T22:10:15Z",
+  "evaluacion_dominio": {
+    "n": 586,
+    "accuracy": 0.5205,
+    "f1_macro": 0.4875,
+    "nota": "Transferencia: entrenado solo con TASS y evaluado en los 586 comentarios etiquetados de Rock al Parque. No se usaron esas etiquetas para ajustar el artefacto."
+  }
+}

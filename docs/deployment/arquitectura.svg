@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Arquitectura del prototipo de despliegue</title>
+  <desc id="desc">Un comentario entra por la línea de comandos o por HTTP, el servicio carga el pipeline TF-IDF y regresión logística, y devuelve la polaridad.</desc>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #1c2833; }
+    .caja { fill: #f7f4ee; stroke: #1c2833; stroke-width: 1.5; }
+    .caja-oscura { fill: #1c2833; stroke: #1c2833; }
+    .caja-oscura-texto { fill: #f7f4ee; }
+    .flecha { stroke: #1c2833; stroke-width: 1.5; fill: none; }
+    .titulo { font-size: 15px; font-weight: 650; }
+    .cuerpo { font-size: 13px; }
+    .pie { font-size: 12px; fill: #5c6b73; }
+  </style>
+  <rect width="980" height="460" fill="#ffffff"/>
+  <text x="32" y="36" class="titulo">Prototipo local de clasificación de sentimiento</text>
+  <text x="32" y="58" class="pie">Rock al Parque 2023–2025 · fase 4 · no entra a los sistemas de IDARTES</text>
+
+  <rect class="caja" x="32" y="92" width="200" height="92" rx="6"/>
+  <text x="48" y="124" class="titulo">Comentario</text>
+  <text x="48" y="148" class="cuerpo">Texto público de YouTube</text>
+  <text x="48" y="166" class="cuerpo">o una frase de prueba</text>
+
+  <rect class="caja" x="300" y="92" width="250" height="92" rx="6"/>
+  <text x="316" y="124" class="titulo">Entrada</text>
+  <text x="316" y="148" class="cuerpo">scripts/deployment/clasificar.py</text>
+  <text x="316" y="166" class="cuerpo">o POST /clasificar</text>
+
+  <rect class="caja-oscura" x="618" y="92" width="330" height="92" rx="6"/>
+  <text x="634" y="124" class="titulo caja-oscura-texto">Servicio local</text>
+  <text x="634" y="148" class="cuerpo caja-oscura-texto">scripts/deployment/servir.py</text>
+  <text x="634" y="166" class="cuerpo caja-oscura-texto">127.0.0.1:8000</text>
+
+  <rect class="caja" x="300" y="250" width="250" height="128" rx="6"/>
+  <text x="316" y="282" class="titulo">Pipeline</text>
+  <text x="316" y="306" class="cuerpo">1. Limpieza TF-IDF</text>
+  <text x="316" y="326" class="cuerpo">2. TF-IDF, n-gramas 1 y 2</text>
+  <text x="316" y="346" class="cuerpo">3. Regresión logística</text>
+
+  <rect class="caja" x="618" y="250" width="330" height="128" rx="6"/>
+  <text x="634" y="282" class="titulo">Respuesta</text>
+  <text x="634" y="306" class="cuerpo">polaridad: N, NEU o P</text>
+  <text x="634" y="326" class="cuerpo">probabilidad de cada clase</text>
+  <text x="634" y="346" class="cuerpo">nombre del modelo</text>
+
+  <rect class="caja" x="32" y="250" width="200" height="128" rx="6"/>
+  <text x="48" y="282" class="titulo">Artefacto</text>
+  <text x="48" y="306" class="cuerpo">models/sentimiento_</text>
+  <text x="48" y="326" class="cuerpo">logreg.joblib</text>
+  <text x="48" y="346" class="cuerpo">entrenado con TASS 2020</text>
+
+  <path class="flecha" d="M232 138 H300" marker-end="url(#punta)"/>
+  <path class="flecha" d="M550 138 H618" marker-end="url(#punta)"/>
+  <path class="flecha" d="M783 184 V250" marker-end="url(#punta)"/>
+  <path class="flecha" d="M618 314 H550" marker-end="url(#punta)"/>
+  <path class="flecha" d="M232 314 H300" marker-end="url(#punta)"/>
+
+  <defs>
+    <marker id="punta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#1c2833"/>
+    </marker>
+  </defs>
+</svg>
