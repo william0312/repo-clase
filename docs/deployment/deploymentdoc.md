@@ -28,7 +28,7 @@ El modelo **operativo** de esta fase es la línea base que sí se reconstruye en
 
 ![Arquitectura del prototipo](arquitectura.svg)
 
-El comentario entra por la línea de comandos o por `POST /clasificar`. El servicio carga el pipeline guardado, limpia el texto, lo pasa a TF-IDF y la regresión logística devuelve la clase (`N`, `NEU` o `P`) con la probabilidad de cada una.
+El comentario entra por la línea de comandos o por `POST /clasificar` y llega al servicio. El servicio carga el artefacto y lo pasa por el pipeline: limpieza, TF-IDF y regresión logística. La respuesta sale de ahí, con la clase (`N`, `NEU` o `P`) y la probabilidad de cada una.
 
 ## Código de despliegue
 

@@ -50,9 +50,9 @@
 
   <path class="flecha" d="M232 138 H300" marker-end="url(#punta)"/>
   <path class="flecha" d="M550 138 H618" marker-end="url(#punta)"/>
-  <path class="flecha" d="M783 184 V250" marker-end="url(#punta)"/>
-  <path class="flecha" d="M618 314 H550" marker-end="url(#punta)"/>
+  <path class="flecha" d="M783 184 V217 H425 V250" marker-end="url(#punta)"/>
   <path class="flecha" d="M232 314 H300" marker-end="url(#punta)"/>
+  <path class="flecha" d="M550 314 H618" marker-end="url(#punta)"/>
 
   <defs>
     <marker id="punta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
