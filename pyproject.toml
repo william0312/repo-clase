@@ -22,10 +22,6 @@ dependencies = [
     "datasets",
     "emoji",
     "langdetect",
-]
-
-[project.optional-dependencies]
-data = [
     "gdown",
     "openpyxl",
 ]

@@ -14,7 +14,7 @@ Una ruta pasada con `--modelo` o con `MODELO_PATH` se carga tal cual, sin este r
 ## Infraestructura
 
 - **Nombre del modelo:** `robertuito` si la carpeta descargada está en disco; si no, `tfidf-logreg-tass`.
-- **Plataforma de despliegue:** un proceso Python en esta máquina, en `127.0.0.1:8000`. El mismo proceso cabe en el `Dockerfile`, que sirve la regresión logística porque la imagen no incluye los 385 MB de la red ni `torch`. No hay nube, base de datos ni integración con IDARTES.
+- **Plataforma de despliegue:** un proceso Python en esta máquina, en `127.0.0.1:8000`. El mismo proceso cabe en el `Dockerfile`. La imagen instala las mismas librerías, pero no incluye el zip de 385 MB, así que sin esa carpeta carga la regresión logística. No hay nube, base de datos ni integración con IDARTES.
 - **Requisitos técnicos:**
   - Python 3.9 o superior
   - Siempre: `pandas`, `numpy`, `scikit-learn`. El HTTP usa la biblioteca estándar.
@@ -106,7 +106,6 @@ La red no entra en Git: el zip pesa 385 MB. Vive en Google Drive, con la misma i
 Esa huella es la de `robertuito_entrenado.zip`. Quien clona el repo lo obtiene así:
 
 ```bash
-pip install gdown
 pip install -e .
 python scripts/deployment/descargar_modelo.py
 python scripts/deployment/servir.py
@@ -114,7 +113,7 @@ python scripts/deployment/servir.py
 
 El script descarga el zip, comprueba el SHA-256 y lo descomprime en `models/robertuito_entrenado/`. Esa carpeta está en `.gitignore`. Al arrancar sin `--modelo`, el servicio ve esa carpeta y carga la red en el procesador. Si la carpeta no está, o si no se llegó a descargar, el mismo comando carga `models/sentimiento_logreg.joblib`.
 
-Con Docker se sirve la regresión logística. La imagen no trae `torch` ni el zip:
+Con Docker, si no se monta la carpeta de RoBERTuito, se sirve la regresión logística:
 
 ```bash
 docker build -t rockalparque-sentimiento .

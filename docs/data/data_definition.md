@@ -21,7 +21,7 @@ Los archivos se versionan de forma congelada: cada descarga se verifica con SHA-
 Comandos:
 
 ```bash
-pip install gdown openpyxl pandas langdetect matplotlib seaborn scikit-learn
+pip install -e .
 python scripts/data_acquisition/main.py --data-dir data/raw
 python scripts/preprocessing/main.py
 python scripts/eda/main.py

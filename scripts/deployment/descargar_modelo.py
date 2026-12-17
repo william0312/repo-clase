@@ -42,7 +42,7 @@ def descargar(file_id: str, destino: Path) -> None:
     try:
         import gdown
     except ImportError:
-        sys.exit("Falta gdown. Instálalo con: pip install gdown")
+        sys.exit("Falta gdown. Instala el proyecto con: pip install -e .")
 
     destino.parent.mkdir(parents=True, exist_ok=True)
     gdown.download(

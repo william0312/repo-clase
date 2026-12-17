@@ -9,7 +9,7 @@ Uso:
     python scripts/data_acquisition/main.py --data-dir data/raw --solo corpus_completo
     python scripts/data_acquisition/main.py --data-dir data/raw --resumen
 
-Requiere: pandas, openpyxl y gdown (pip install gdown openpyxl pandas).
+Requiere: pandas, openpyxl y gdown (pip install -e .).
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ def descargar(file_id: str, destino: Path) -> None:
         import gdown
     except ImportError:
         sys.exit(
-            "Falta gdown. Instálalo con: pip install gdown\n"
+            "Falta gdown. Instala el proyecto con: pip install -e .\n"
             "Alternativa: descarga manual desde Google Drive y coloca el archivo en "
             f"{destino}"
         )
