@@ -68,11 +68,13 @@ python scripts/preprocessing/main.py
 python scripts/eda/main.py
 python scripts/features/main.py --data-dir data/raw
 python scripts/training/main.py --data-dir data/raw
+pip install -e .
+python scripts/deployment/descargar_modelo.py
 python scripts/deployment/clasificar.py "excelente noche increíble me encantó el concierto"
 python scripts/deployment/servir.py
 ```
 
-El servicio de la fase 4 carga RoBERTuito si `models/robertuito_entrenado/` existe y, si no, la regresión logística de `models/`. La documentación de infraestructura, código y uso está en `docs/deployment/deploymentdoc.md`.
+`descargar_modelo.py` baja RoBERTuito desde Drive y lo deja en `models/robertuito_entrenado/`. Sin ese paso, `servir.py` usa la regresión logística que sí está en el repositorio. El detalle está en `docs/deployment/deploymentdoc.md`.
 
 Los archivos no se versionan en Git (`data/` está en `.gitignore`): se reconstruyen con ese script y cada descarga se valida contra un SHA-256 registrado. Así el repositorio no duplica datos de terceros ni comentarios de usuarios, y cualquier persona obtiene exactamente las mismas versiones.
 

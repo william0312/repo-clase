@@ -92,7 +92,7 @@ Distribución reportada por la corrida del notebook (corpus de 2.530; el del rep
 
 ## Reproducibilidad
 
-- **Entrenamiento del Transformer:** `scripts/training/finetune_robertuito.py` (requiere `pip install -e ".[nlp]"`).
+- **Entrenamiento del Transformer:** `scripts/training/finetune_robertuito.py` (requiere `pip install -e .`).
 - **Baselines y comparación:** `python scripts/training/main.py --data-dir data/raw`.
 - **Características:** `python scripts/features/main.py --data-dir data/raw`.
 - **Semillas fijas** (`random_state=42`) y versiones congeladas del corpus verificadas por SHA-256.

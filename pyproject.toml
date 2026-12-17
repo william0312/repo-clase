@@ -17,20 +17,17 @@ dependencies = [
     "scikit-learn",
     "matplotlib",
     "seaborn",
+    "torch",
+    "transformers",
+    "datasets",
+    "emoji",
+    "langdetect",
 ]
 
 [project.optional-dependencies]
 data = [
     "gdown",
     "openpyxl",
-    "langdetect",
-]
-nlp = [
-    "torch",
-    "transformers",
-    "datasets",
-    "emoji",
-    "langdetect",
 ]
 
 [tool.setuptools.packages.find]

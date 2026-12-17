@@ -7,7 +7,7 @@ Implementa las dos etapas descritas en ``docs/modeling/model_report.md``:
 2. Ajuste al dominio con la muestra etiquetada de Rock al Parque.
 
 Uso:
-    pip install -e ".[nlp]"
+    pip install -e .
     python scripts/training/finetune_robertuito.py --data-dir data/raw
     python scripts/training/finetune_robertuito.py --data-dir data/raw --etapas tass
 
@@ -50,7 +50,7 @@ def cargar_dependencias():
     except ImportError as exc:  # pragma: no cover
         sys.exit(
             f"Falta una dependencia ({exc.name}). Instala con:\n"
-            '  pip install -e ".[nlp]"'
+            "  pip install -e ."
         )
     return torch, DataLoader, Dataset, AutoModelForSequenceClassification, AutoTokenizer
 

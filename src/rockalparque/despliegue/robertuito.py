@@ -31,7 +31,7 @@ def cargar_robertuito(ruta: Path):
     except ImportError as exc:
         raise RuntimeError(
             "Para servir RoBERTuito instala torch y transformers:\n"
-            '  pip install -e ".[nlp]"'
+            "  pip install -e ."
         ) from exc
 
     config = json.loads(config_path.read_text(encoding="utf-8"))
