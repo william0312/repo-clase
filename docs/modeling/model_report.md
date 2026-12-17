@@ -109,7 +109,9 @@ Hay dos versiones del corpus en juego y conviene no confundirlas:
 
 - Las **métricas del modelo final** (81,90 % / 0,7588) provienen de la corrida del notebook sobre el corpus de 2.530 y un test reservado de 116 comentarios.
 - Las **métricas del baseline** (`baseline_models.md`) son reproducibles desde este repositorio y se calculan sobre los 586 comentarios etiquetados.
-- El script `finetune_robertuito.py` reproduce el entrenamiento, pero **no se ejecutó en esta entrega**: requiere GPU y no hay pesos entrenados versionados. Por eso las cifras del Transformer no se presentan como reproducibles todavía.
+- El script `finetune_robertuito.py` reproduce el entrenamiento (se ejecutó en Google Colab con GPU).
+- Los **pesos del modelo final** están publicados en un ZIP de Drive (385 MB), con SHA-256 `2e11666a75f70c32dedc9b5502b18259d6358219a975d146008de9532ce7bac9`, y se descargan con `scripts/deployment/descargar_modelo.py`. No se versionan en Git por tamaño.
+- La fase de aceptación evaluó esos pesos sobre los 586 comentarios etiquetados: exactitud 0,7560 y F1 macro 0,7201. Esa corrida incluye textos que entraron al ajuste final, así que sirve para vigilar el artefacto y no reemplaza el 0,7588 de la prueba apartada. El detalle está en `docs/acceptance/exit_report.md`.
 
 ## Referencias
 

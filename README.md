@@ -26,7 +26,9 @@ docs/
   deployment/               Documentación del despliegue
   acceptance/               Informe de salida
 data/                       Datos locales (no versionados; se reconstruyen)
-reports/                    Métricas de los experimentos de modelado
+models/                     Modelo de respaldo en Git; los pesos de RoBERTuito se descargan
+reports/                    Métricas de modelado y aceptación
+Dockerfile                  Imagen del prototipo de servicio
 scripts/                    Scripts ejecutables por etapa
 src/                        Código fuente del proyecto (paquete Python)
 ```
@@ -82,4 +84,4 @@ Los archivos no se versionan en Git (`data/` está en `.gitignore`): se reconstr
 
 ## Reproducibilidad
 
-Los datos se gestionan en versiones congeladas y se verifican con checksum SHA-256. El flujo completo se documenta en los notebooks y scripts del repositorio. No se incluyen datos personales ni credenciales; la clave de la YouTube Data API no se versiona.
+Los datos se gestionan en versiones congeladas y se verifican con checksum SHA-256; los comandos para reconstruirlos y ejecutar cada fase están en la sección [Datos](#datos). Los pesos de RoBERTuito se descargan de Drive con su huella SHA-256 y la regresión logística de respaldo va en Git. No se incluyen datos personales ni credenciales; la clave de la YouTube Data API no se versiona.

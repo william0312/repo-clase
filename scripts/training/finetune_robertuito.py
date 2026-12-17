@@ -13,9 +13,9 @@ Uso:
 
 Requiere GPU para tiempos razonables; funciona en CPU pero es lento.
 
-Estado: script no ejecutado en la entrega de la fase 3. Las métricas del reporte
-provienen de la corrida del notebook del proyecto; al ejecutarlo se pueden
-reemplazar por una corrida reproducible desde el repositorio.
+Estado: el modelo se entrenó en Google Colab con este procedimiento. Los pesos
+resultantes se publican en Drive y se descargan con
+``scripts/deployment/descargar_modelo.py``; la fase de aceptación los evalúa.
 """
 
 from __future__ import annotations
