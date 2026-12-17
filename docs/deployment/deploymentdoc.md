@@ -18,7 +18,7 @@ Una ruta pasada con `--modelo` o con `MODELO_PATH` se carga tal cual, sin este r
 - **Requisitos técnicos:**
   - Python 3.9 o superior
   - Siempre: `pandas`, `numpy`, `scikit-learn`. El HTTP usa la biblioteca estándar.
-  - `torch` y `transformers` entran en la instalación normal (`pip install -e .`). RoBERTuito pide además unos 2 GB de RAM y la carpeta de pesos.
+  - `torch` y `transformers` entran en la instalación normal (`pip install -e .`). El `Dockerfile` instala `torch` desde el índice de CPU: la imagen no necesita CUDA y así evita unos 3 GB de librerías. RoBERTuito pide además unos 2 GB de RAM y la carpeta de pesos.
   - CPU para clasificar. Entrenar la red pide GPU y se hizo en Colab. Servir un comentario no la necesita.
   - El `.joblib` pesa 450 KB y va en Git. El zip de RoBERTuito pesa 385 MB y va en Drive.
 - **Requisitos de seguridad:**

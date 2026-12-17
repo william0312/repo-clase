@@ -7,7 +7,9 @@ COPY src ./src
 COPY scripts ./scripts
 COPY models ./models
 
-RUN pip install --no-cache-dir .
+# torch de CPU: el servicio no usa GPU y la rueda con CUDA pesa ~3 GB de más
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch \
+    && pip install --no-cache-dir .
 
 EXPOSE 8000
 
