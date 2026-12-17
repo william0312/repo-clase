@@ -39,14 +39,14 @@ src/                        Código fuente del proyecto (paquete Python)
 | Entendimiento y preparación de datos | Completo — semana 2 |
 | Modelado y extracción de características | Completo — fase 3 |
 | Despliegue | Prototipo local — fase 4 |
-| Aceptación | Pendiente |
+| Aceptación | Completo — `docs/acceptance/exit_report.md` |
 
 ## Equipo
 
 - William Mora
 - Jorge Esau Tierradentro
 
-Curso: Proyecto Aplicado — Universidad Nacional de Colombia.
+Curso: Metodologías Ágiles para el Desarrollo de Proyectos de Machine Learning (2026-2) — Universidad Nacional de Colombia.
 
 ## Datos
 
@@ -71,7 +71,10 @@ python scripts/training/main.py --data-dir data/raw
 python scripts/deployment/descargar_modelo.py
 python scripts/deployment/clasificar.py "excelente noche increíble me encantó el concierto"
 python scripts/deployment/servir.py
+python scripts/acceptance/evaluar.py
 ```
+
+`evaluar.py` mide los dos modelos ya guardados y escribe `reports/acceptance/evaluacion.md`. El comando con `--referencia` es para un modelo posterior; está en `docs/acceptance/exit_report.md`.
 
 `descargar_modelo.py` baja RoBERTuito desde Drive y lo deja en `models/robertuito_entrenado/`. Sin ese paso, `servir.py` usa la regresión logística que sí está en el repositorio. El detalle está en `docs/deployment/deploymentdoc.md`.
 

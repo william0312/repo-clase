@@ -1,0 +1,713 @@
+{
+  "version": 1,
+  "fecha": "2026-12-17T16:45:14Z",
+  "corpus": {
+    "n": 2542,
+    "descripcion": "Corpus analítico de Rock al Parque. Las métricas usan solo los comentarios con etiqueta humana; el drift de rasgos y de predicciones usa el corpus completo.",
+    "por_edicion": {
+      "2023": 781,
+      "2024": 1101,
+      "2025": 660
+    },
+    "rasgos": {
+      "global": {
+        "n_caracteres": {
+          "[0,20)": 371,
+          "[20,50)": 770,
+          "[50,100)": 700,
+          "[100,200)": 476,
+          "[200,400)": 167,
+          ">=400": 58
+        },
+        "n_palabras": {
+          "[0,3)": 256,
+          "[3,8)": 710,
+          "[8,15)": 672,
+          "[15,30)": 574,
+          ">=30": 330
+        },
+        "n_emojis": {
+          "[0,1)": 1882,
+          "[1,2)": 311,
+          ">=2": 349
+        },
+        "ratio_mayusculas": {
+          "[0,0.05)": 1610,
+          "[0.05,0.2)": 762,
+          "[0.2,0.5)": 81,
+          ">=0.5": 89
+        },
+        "n_exclamaciones": {
+          "[0,1)": 2146,
+          ">=1": 396
+        },
+        "n_interrogaciones": {
+          "[0,1)": 2361,
+          ">=1": 181
+        }
+      },
+      "por_edicion": {
+        "2023": {
+          "n_caracteres": {
+            "[0,20)": 129,
+            "[20,50)": 223,
+            "[50,100)": 202,
+            "[100,200)": 145,
+            "[200,400)": 59,
+            ">=400": 23
+          },
+          "n_palabras": {
+            "[0,3)": 84,
+            "[3,8)": 221,
+            "[8,15)": 190,
+            "[15,30)": 167,
+            ">=30": 119
+          },
+          "n_emojis": {
+            "[0,1)": 607,
+            "[1,2)": 86,
+            ">=2": 88
+          },
+          "ratio_mayusculas": {
+            "[0,0.05)": 509,
+            "[0.05,0.2)": 229,
+            "[0.2,0.5)": 15,
+            ">=0.5": 28
+          },
+          "n_exclamaciones": {
+            "[0,1)": 659,
+            ">=1": 122
+          },
+          "n_interrogaciones": {
+            "[0,1)": 721,
+            ">=1": 60
+          }
+        },
+        "2024": {
+          "n_caracteres": {
+            "[0,20)": 140,
+            "[20,50)": 324,
+            "[50,100)": 313,
+            "[100,200)": 218,
+            "[200,400)": 82,
+            ">=400": 24
+          },
+          "n_palabras": {
+            "[0,3)": 106,
+            "[3,8)": 290,
+            "[8,15)": 284,
+            "[15,30)": 266,
+            ">=30": 155
+          },
+          "n_emojis": {
+            "[0,1)": 806,
+            "[1,2)": 138,
+            ">=2": 157
+          },
+          "ratio_mayusculas": {
+            "[0,0.05)": 695,
+            "[0.05,0.2)": 330,
+            "[0.2,0.5)": 42,
+            ">=0.5": 34
+          },
+          "n_exclamaciones": {
+            "[0,1)": 932,
+            ">=1": 169
+          },
+          "n_interrogaciones": {
+            "[0,1)": 1026,
+            ">=1": 75
+          }
+        },
+        "2025": {
+          "n_caracteres": {
+            "[0,20)": 102,
+            "[20,50)": 223,
+            "[50,100)": 185,
+            "[100,200)": 113,
+            "[200,400)": 26,
+            ">=400": 11
+          },
+          "n_palabras": {
+            "[0,3)": 66,
+            "[3,8)": 199,
+            "[8,15)": 198,
+            "[15,30)": 141,
+            ">=30": 56
+          },
+          "n_emojis": {
+            "[0,1)": 469,
+            "[1,2)": 87,
+            ">=2": 104
+          },
+          "ratio_mayusculas": {
+            "[0,0.05)": 406,
+            "[0.05,0.2)": 203,
+            "[0.2,0.5)": 24,
+            ">=0.5": 27
+          },
+          "n_exclamaciones": {
+            "[0,1)": 555,
+            ">=1": 105
+          },
+          "n_interrogaciones": {
+            "[0,1)": 614,
+            ">=1": 46
+          }
+        }
+      }
+    },
+    "etiquetas_humanas": {
+      "n": 586,
+      "descripcion": "Muestra etiquetada a mano, ya incorporada al corpus analítico. Proviene de Con_etiqueta.xlsx.",
+      "global": {
+        "N": 139,
+        "NEU": 120,
+        "P": 327
+      },
+      "por_edicion": {
+        "2023": {
+          "N": 21,
+          "NEU": 40,
+          "P": 108
+        },
+        "2024": {
+          "N": 63,
+          "NEU": 53,
+          "P": 80
+        },
+        "2025": {
+          "N": 55,
+          "NEU": 27,
+          "P": 139
+        }
+      }
+    }
+  },
+  "acuerdo": {
+    "modelos": [
+      "tfidf-logreg-tass",
+      "robertuito"
+    ],
+    "n": 2542,
+    "acuerdo": 0.5814319433516916,
+    "desacuerdo": 0.41856805664830843
+  },
+  "modelos": {
+    "tfidf-logreg-tass": {
+      "nota": "Entrenada solo con TASS 2020. Estos comentarios no entraron al ajuste, así que la medición es de transferencia al festival.",
+      "advertencia": null,
+      "metricas": {
+        "n": 586,
+        "accuracy": 0.5204778156996587,
+        "f1_macro": 0.48746959593425165,
+        "f1_weighted": 0.5432260359021837,
+        "precision_macro": 0.5024562334331201,
+        "recall_macro": 0.5064079012019742,
+        "f1_por_clase": {
+          "N": 0.4383561643835616,
+          "NEU": 0.37423312883435583,
+          "P": 0.6498194945848376
+        },
+        "soporte": {
+          "N": 139,
+          "NEU": 120,
+          "P": 327
+        },
+        "matriz_confusion": [
+          [
+            64,
+            50,
+            25
+          ],
+          [
+            37,
+            61,
+            22
+          ],
+          [
+            52,
+            95,
+            180
+          ]
+        ]
+      },
+      "por_edicion": {
+        "2023": {
+          "n": 169,
+          "accuracy": 0.5207100591715976,
+          "f1_macro": 0.47461894557160483,
+          "f1_weighted": 0.5548945801609562,
+          "precision_macro": 0.49057784320942216,
+          "recall_macro": 0.5247354497354496,
+          "f1_por_clase": {
+            "N": 0.4067796610169492,
+            "NEU": 0.3619047619047619,
+            "P": 0.6551724137931034
+          },
+          "soporte": {
+            "N": 21,
+            "NEU": 40,
+            "P": 108
+          },
+          "matriz_confusion": [
+            [
+              12,
+              7,
+              2
+            ],
+            [
+              14,
+              19,
+              7
+            ],
+            [
+              12,
+              39,
+              57
+            ]
+          ]
+        },
+        "2024": {
+          "n": 196,
+          "accuracy": 0.5255102040816326,
+          "f1_macro": 0.5174460280365287,
+          "f1_weighted": 0.5293755697203341,
+          "precision_macro": 0.5237654320987654,
+          "recall_macro": 0.5200821104122991,
+          "f1_por_clase": {
+            "N": 0.47863247863247865,
+            "NEU": 0.45528455284552843,
+            "P": 0.618421052631579
+          },
+          "soporte": {
+            "N": 63,
+            "NEU": 53,
+            "P": 80
+          },
+          "matriz_confusion": [
+            [
+              28,
+              23,
+              12
+            ],
+            [
+              12,
+              28,
+              13
+            ],
+            [
+              14,
+              19,
+              47
+            ]
+          ]
+        },
+        "2025": {
+          "n": 221,
+          "accuracy": 0.5158371040723982,
+          "f1_macro": 0.4553913519430761,
+          "f1_weighted": 0.5571926383285409,
+          "precision_macro": 0.4815194352706773,
+          "recall_macro": 0.5005482482700708,
+          "f1_por_clase": {
+            "N": 0.41379310344827586,
+            "NEU": 0.2857142857142857,
+            "P": 0.6666666666666666
+          },
+          "soporte": {
+            "N": 55,
+            "NEU": 27,
+            "P": 139
+          },
+          "matriz_confusion": [
+            [
+              24,
+              20,
+              11
+            ],
+            [
+              11,
+              14,
+              2
+            ],
+            [
+              26,
+              37,
+              76
+            ]
+          ]
+        }
+      },
+      "predicciones": {
+        "global": {
+          "n": 2542,
+          "conteo": {
+            "N": 719,
+            "NEU": 896,
+            "P": 927
+          },
+          "probabilidad_media": {
+            "N": 0.3137732100708104,
+            "NEU": 0.3161997639653816,
+            "P": 0.3700263965381589
+          }
+        },
+        "por_edicion": {
+          "2023": {
+            "n": 781,
+            "conteo": {
+              "N": 229,
+              "NEU": 256,
+              "P": 296
+            },
+            "probabilidad_media": {
+              "N": 0.31026760563380285,
+              "NEU": 0.3112536491677336,
+              "P": 0.3784777208706786
+            }
+          },
+          "2024": {
+            "n": 1101,
+            "conteo": {
+              "N": 311,
+              "NEU": 398,
+              "P": 392
+            },
+            "probabilidad_media": {
+              "N": 0.3143326975476839,
+              "NEU": 0.31957892824704814,
+              "P": 0.36608846503178927
+            }
+          },
+          "2025": {
+            "n": 660,
+            "conteo": {
+              "N": 179,
+              "NEU": 242,
+              "P": 239
+            },
+            "probabilidad_media": {
+              "N": 0.31698818181818184,
+              "NEU": 0.3164156060606061,
+              "P": 0.3665948484848484
+            }
+          }
+        }
+      }
+    },
+    "robertuito": {
+      "nota": "",
+      "advertencia": "Parte de estos 586 comentarios entró al ajuste de dominio. Esta cifra vigila el artefacto guardado; no reemplaza el F1 macro de 0,7588 medido en los 116 comentarios apartados del notebook.",
+      "metricas": {
+        "n": 586,
+        "accuracy": 0.7559726962457338,
+        "f1_macro": 0.7201128372564244,
+        "f1_weighted": 0.7702069466944746,
+        "precision_macro": 0.7399550234036969,
+        "recall_macro": 0.7300246041698751,
+        "f1_por_clase": {
+          "N": 0.7368421052631579,
+          "NEU": 0.5631067961165048,
+          "P": 0.8603896103896104
+        },
+        "soporte": {
+          "N": 139,
+          "NEU": 120,
+          "P": 327
+        },
+        "matriz_confusion": [
+          [
+            91,
+            45,
+            3
+          ],
+          [
+            12,
+            87,
+            21
+          ],
+          [
+            5,
+            57,
+            265
+          ]
+        ]
+      },
+      "por_edicion": {
+        "2023": {
+          "n": 169,
+          "accuracy": 0.727810650887574,
+          "f1_macro": 0.6348586828096167,
+          "f1_weighted": 0.7336090385563913,
+          "precision_macro": 0.6331227205013613,
+          "recall_macro": 0.6380070546737213,
+          "f1_por_clase": {
+            "N": 0.5714285714285714,
+            "NEU": 0.47058823529411764,
+            "P": 0.8625592417061612
+          },
+          "soporte": {
+            "N": 21,
+            "NEU": 40,
+            "P": 108
+          },
+          "matriz_confusion": [
+            [
+              12,
+              9,
+              0
+            ],
+            [
+              8,
+              20,
+              12
+            ],
+            [
+              1,
+              16,
+              91
+            ]
+          ]
+        },
+        "2024": {
+          "n": 196,
+          "accuracy": 0.7806122448979592,
+          "f1_macro": 0.7731905225576113,
+          "f1_weighted": 0.7867953023468396,
+          "precision_macro": 0.8105512373805057,
+          "recall_macro": 0.7758697713886393,
+          "f1_por_clase": {
+            "N": 0.7692307692307693,
+            "NEU": 0.676923076923077,
+            "P": 0.8734177215189873
+          },
+          "soporte": {
+            "N": 63,
+            "NEU": 53,
+            "P": 80
+          },
+          "matriz_confusion": [
+            [
+              40,
+              22,
+              1
+            ],
+            [
+              1,
+              44,
+              8
+            ],
+            [
+              0,
+              11,
+              69
+            ]
+          ]
+        },
+        "2025": {
+          "n": 221,
+          "accuracy": 0.755656108597285,
+          "f1_macro": 0.7039471196667432,
+          "f1_weighted": 0.7867246657648016,
+          "precision_macro": 0.7211106304227655,
+          "recall_macro": 0.7721128147986661,
+          "f1_por_clase": {
+            "N": 0.7722772277227723,
+            "NEU": 0.48936170212765956,
+            "P": 0.8502024291497976
+          },
+          "soporte": {
+            "N": 55,
+            "NEU": 27,
+            "P": 139
+          },
+          "matriz_confusion": [
+            [
+              39,
+              14,
+              2
+            ],
+            [
+              3,
+              23,
+              1
+            ],
+            [
+              4,
+              30,
+              105
+            ]
+          ]
+        }
+      },
+      "predicciones": {
+        "global": {
+          "n": 2542,
+          "conteo": {
+            "N": 515,
+            "NEU": 883,
+            "P": 1144
+          },
+          "probabilidad_media": {
+            "N": 0.2068108182533438,
+            "NEU": 0.3415060582218725,
+            "P": 0.4516833988985051
+          }
+        },
+        "por_edicion": {
+          "2023": {
+            "n": 781,
+            "conteo": {
+              "N": 153,
+              "NEU": 262,
+              "P": 366
+            },
+            "probabilidad_media": {
+              "N": 0.20202522407170295,
+              "NEU": 0.3327047375160051,
+              "P": 0.46527106274007685
+            }
+          },
+          "2024": {
+            "n": 1101,
+            "conteo": {
+              "N": 227,
+              "NEU": 387,
+              "P": 487
+            },
+            "probabilidad_media": {
+              "N": 0.21007002724795643,
+              "NEU": 0.34703723887375115,
+              "P": 0.44289209809264307
+            }
+          },
+          "2025": {
+            "n": 660,
+            "conteo": {
+              "N": 135,
+              "NEU": 234,
+              "P": 291
+            },
+            "probabilidad_media": {
+              "N": 0.2070368181818182,
+              "NEU": 0.3426939393939394,
+              "P": 0.4502701515151516
+            }
+          }
+        }
+      }
+    }
+  },
+  "drift_temporal": {
+    "edicion_base": "2023",
+    "ediciones": {
+      "2024": {
+        "rasgos": {
+          "por_rasgo": {
+            "n_caracteres": {
+              "psi": 0.01574324663292092,
+              "veredicto": "estable"
+            },
+            "n_palabras": {
+              "psi": 0.007818723428073507,
+              "veredicto": "estable"
+            },
+            "n_emojis": {
+              "psi": 0.011720404450726325,
+              "veredicto": "estable"
+            },
+            "ratio_mayusculas": {
+              "psi": 0.014536785640545197,
+              "veredicto": "estable"
+            },
+            "n_exclamaciones": {
+              "psi": 5.624830193281635e-05,
+              "veredicto": "estable"
+            },
+            "n_interrogaciones": {
+              "psi": 0.0011284793168237159,
+              "veredicto": "estable"
+            }
+          },
+          "rasgo_maximo": "n_caracteres",
+          "psi_maximo": 0.01574324663292092,
+          "veredicto": "estable"
+        },
+        "etiquetas_humanas": {
+          "psi": 0.29539229856128685,
+          "veredicto": "alto"
+        },
+        "modelos": {
+          "tfidf-logreg-tass": {
+            "psi_predicciones": 0.005134896071340754,
+            "veredicto_predicciones": "estable",
+            "f1_macro": 0.5174460280365287,
+            "delta_f1_macro": 0.042827082464923893,
+            "veredicto_f1": "mejora"
+          },
+          "robertuito": {
+            "psi_predicciones": 0.002793052101534014,
+            "veredicto_predicciones": "estable",
+            "f1_macro": 0.7731905225576113,
+            "delta_f1_macro": 0.13833183974799468,
+            "veredicto_f1": "mejora"
+          }
+        }
+      },
+      "2025": {
+        "rasgos": {
+          "por_rasgo": {
+            "n_caracteres": {
+              "psi": 0.04324544212126616,
+              "veredicto": "estable"
+            },
+            "n_palabras": {
+              "psi": 0.05314406199275611,
+              "veredicto": "estable"
+            },
+            "n_emojis": {
+              "psi": 0.024930138008729237,
+              "veredicto": "estable"
+            },
+            "ratio_mayusculas": {
+              "psi": 0.014419186652975247,
+              "veredicto": "estable"
+            },
+            "n_exclamaciones": {
+              "psi": 6.250081165910846e-05,
+              "veredicto": "estable"
+            },
+            "n_interrogaciones": {
+              "psi": 0.0007488197076994538,
+              "veredicto": "estable"
+            }
+          },
+          "rasgo_maximo": "n_palabras",
+          "psi_maximo": 0.05314406199275611,
+          "veredicto": "estable"
+        },
+        "etiquetas_humanas": {
+          "psi": 0.1624362410797467,
+          "veredicto": "moderado"
+        },
+        "modelos": {
+          "tfidf-logreg-tass": {
+            "psi_predicciones": 0.00684369423497288,
+            "veredicto_predicciones": "estable",
+            "f1_macro": 0.4553913519430761,
+            "delta_f1_macro": -0.019227593628528716,
+            "veredicto_f1": "estable"
+          },
+          "robertuito": {
+            "psi_predicciones": 0.0031186469036192555,
+            "veredicto_predicciones": "estable",
+            "f1_macro": 0.7039471196667432,
+            "delta_f1_macro": 0.06908843685712651,
+            "veredicto_f1": "mejora"
+          }
+        }
+      }
+    }
+  }
+}
