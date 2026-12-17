@@ -21,6 +21,7 @@ from sklearn.preprocessing import FunctionTransformer
 from rockalparque.modelado.caracteristicas import limpiar_texto_svm
 
 RUTA_POR_DEFECTO = Path("models/sentimiento_logreg.joblib")
+RUTA_ROBERTUITO = Path("models/robertuito_entrenado")
 NOMBRE_MODELO = "tfidf-logreg-tass"
 MAX_FEATURES = 50_000
 
@@ -137,13 +138,37 @@ def guardar(clasificador: Clasificador, ruta: Path = RUTA_POR_DEFECTO) -> Path:
     return ruta
 
 
-def cargar(ruta: Path = RUTA_POR_DEFECTO) -> Clasificador:
-    """Carga el artefacto. La ruta puede venir de la variable MODELO_PATH."""
+def resolver_modelo(
+    ruta: Path | None = None,
+    robertuito: Path = RUTA_ROBERTUITO,
+    logreg: Path = RUTA_POR_DEFECTO,
+) -> Path:
+    """Elige RoBERTuito si la carpeta está en disco; si no, la regresión logística.
+
+    Una ruta explícita (``--modelo`` o ``MODELO_PATH``) se respeta tal cual.
+    """
+    if ruta is not None:
+        return Path(ruta)
+    if (robertuito / "config.json").is_file():
+        return robertuito
+    return logreg
+
+
+def cargar(ruta: Path = RUTA_POR_DEFECTO):
+    """Carga un ``.joblib`` o una carpeta de RoBERTuito.
+
+    La ruta puede venir de la variable MODELO_PATH.
+    """
     ruta = Path(ruta)
+    if ruta.is_dir():
+        from rockalparque.despliegue.robertuito import cargar_robertuito
+
+        return cargar_robertuito(ruta)
     if not ruta.is_file():
         raise FileNotFoundError(
             f"No está el modelo en {ruta}. "
-            "Genera el artefacto con scripts/deployment/exportar.py."
+            "Genera el artefacto con scripts/deployment/exportar.py "
+            "o pasa la carpeta exportada de RoBERTuito."
         )
     pipeline = joblib.load(ruta)
     meta_path = ruta.with_suffix(".json")

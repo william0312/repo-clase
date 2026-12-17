@@ -9,5 +9,9 @@ credentials*
 data/raw/
 data/processed/
 
+# Pesos de RoBERTuito (se descargan desde Drive; no caben en Git)
+models/robertuito_entrenado/
+models/robertuito_entrenado.zip
+
 # Empaquetado
 *.egg-info/

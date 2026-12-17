@@ -4,31 +4,35 @@ El producto de esta fase es un **prototipo local**. El [acta del proyecto](../bu
 
 ## Decisión de modelo
 
-El modelo analítico de la fase 3 es RoBERTuito ajustado en dos etapas. Sus pesos no están en el repositorio y el entrenamiento pide GPU, así que no se puede servir de forma reproducible en esta entrega.
+El servicio elige el modelo al arrancar, sin cambiar el contrato de la API.
 
-El modelo **operativo** de esta fase es la línea base que sí se reconstruye en CPU: TF-IDF de unigramas y bigramas más regresión logística con peso de clase balanceado, entrenada solo con TASS 2020. Es el mismo escenario de transferencia reportado en [baseline_models.md](../modeling/baseline_models.md): en los 586 comentarios etiquetados de Rock al Parque alcanza una exactitud de 0,5205 y un F1 macro de 0,4875. RoBERTuito sigue siendo el modelo de referencia analítica (F1 macro 0,7588); este servicio no lo reemplaza.
+1. Si existe `models/robertuito_entrenado/config.json`, carga **RoBERTuito**. Es el modelo de la fase 3 (F1 macro 0,7588 en el dominio). Los pesos no están en Git: se descargan de Drive. La inferencia corre en CPU. Una GPU NVIDIA se usa si el proceso la ve. La GPU de Apple no se usa: en frases cortas devolvía siempre la misma probabilidad.
+2. Si esa carpeta no está, carga **TF-IDF + regresión logística** (`models/sentimiento_logreg.joblib`). Ese archivo sí está en el repositorio. En los 586 comentarios etiquetados alcanza exactitud 0,5205 y F1 macro 0,4875, el mismo resultado de [baseline_models.md](../modeling/baseline_models.md).
+
+Una ruta pasada con `--modelo` o con `MODELO_PATH` se carga tal cual, sin este respaldo.
 
 ## Infraestructura
 
-- **Nombre del modelo:** `tfidf-logreg-tass`
-- **Plataforma de despliegue:** proceso Python en local (`127.0.0.1:8000`). La misma imagen puede correr en Docker. No hay nube, base de datos ni integración con IDARTES.
+- **Nombre del modelo:** `robertuito` si la carpeta descargada está en disco; si no, `tfidf-logreg-tass`.
+- **Plataforma de despliegue:** un proceso Python en esta máquina, en `127.0.0.1:8000`. El mismo proceso cabe en el `Dockerfile`, que sirve la regresión logística porque la imagen no incluye los 385 MB de la red ni `torch`. No hay nube, base de datos ni integración con IDARTES.
 - **Requisitos técnicos:**
   - Python 3.9 o superior
-  - Dependencias del proyecto: `pandas`, `numpy`, `scikit-learn` (el servicio HTTP usa solo la biblioteca estándar)
-  - CPU. No hace falta GPU ni los paquetes de `.[nlp]`
-  - El artefacto pesa unos pocos megabytes y se versiona en `models/`
+  - Siempre: `pandas`, `numpy`, `scikit-learn`. El HTTP usa la biblioteca estándar.
+  - Para RoBERTuito, además: `torch` y `transformers` (`pip install -e ".[nlp]"`), unos 2 GB de RAM y la carpeta de pesos.
+  - CPU para clasificar. Entrenar la red pide GPU y se hizo en Colab. Servir un comentario no la necesita.
+  - El `.joblib` pesa 450 KB y va en Git. El zip de RoBERTuito pesa 385 MB y va en Drive.
 - **Requisitos de seguridad:**
   - El servidor escucha solo en localhost, salvo que se pase `--host 0.0.0.0` (contenedor).
   - No hay autenticación: es un prototipo de una sola máquina. Si se publicara, haría falta un proxy con TLS y una clave de API delante.
   - No se guardan los comentarios que llegan. La respuesta se calcula y se descarta.
   - Cada texto se corta en 4.000 caracteres y cada lote en 50 comentarios, para que una petición no ocupe el proceso.
-  - El artefacto aprende vocabulario de TASS 2020, un corpus público de investigación. No incluye los comentarios de YouTube.
+  - La regresión logística guarda vocabulario de TASS 2020. RoBERTuito guarda los pesos de la red ajustada. Ninguno de los dos archivos incluye los comentarios de YouTube.
   - No hay secretos ni la clave de la API de YouTube en esta fase.
 - **Diagrama de arquitectura:**
 
 ![Arquitectura del prototipo](arquitectura.svg)
 
-El comentario entra por la línea de comandos o por `POST /clasificar` y llega al servicio. El servicio carga el artefacto y lo pasa por el pipeline: limpieza, TF-IDF y regresión logística. La respuesta sale de ahí, con la clase (`N`, `NEU` o `P`) y la probabilidad de cada una.
+El comentario entra por la línea de comandos o por `POST /clasificar`. El servicio busca `models/robertuito_entrenado/`. Si está, limpia el texto, lo tokeniza y lo pasa por la red. Si no está, usa el `.joblib`: limpieza TF-IDF, la fila de pesos y la regresión logística. La respuesta es la clase (`N`, `NEU` o `P`) y la probabilidad de cada una. `GET /modelo` dice cuál de los dos quedó cargado.
 
 ## Código de despliegue
 
@@ -37,13 +41,16 @@ El comentario entra por la línea de comandos o por `POST /clasificar` y llega a
 
 | Pieza | Ruta |
 |---|---|
-| Entrenar y guardar el artefacto | `scripts/deployment/exportar.py` |
+| Entrenar y guardar la regresión logística | `scripts/deployment/exportar.py` |
+| Descargar los pesos de RoBERTuito | `scripts/deployment/descargar_modelo.py` |
 | Servir la API | `scripts/deployment/servir.py` |
 | Clasificar sin levantar el servidor | `scripts/deployment/clasificar.py` |
 | Pipeline, carga y guardado | `src/rockalparque/despliegue/modelo.py` |
 | API HTTP | `src/rockalparque/despliegue/servicio.py` |
-| Pesos del modelo | `models/sentimiento_logreg.joblib` |
-| Metadatos legibles | `models/sentimiento_logreg.json` |
+| Pesos de la regresión logística | `models/sentimiento_logreg.joblib` |
+| Metadatos de esa regresión | `models/sentimiento_logreg.json` |
+| Pesos de RoBERTuito (no van en Git) | `models/robertuito_entrenado/` |
+| Elección entre los dos | `resolver_modelo` en `src/rockalparque/despliegue/modelo.py` |
 | Imagen de contenedor | `Dockerfile` |
 
 - **Variables de entorno:**
@@ -52,7 +59,7 @@ El comentario entra por la línea de comandos o por `POST /clasificar` y llega a
 |---|---|---|
 | `HOST` | `127.0.0.1` | Interfaz donde escucha el servicio |
 | `PORT` | `8000` | Puerto |
-| `MODELO_PATH` | `models/sentimiento_logreg.joblib` | Artefacto a cargar |
+| `MODELO_PATH` | vacío: elige solo | Si se define, carga esa ruta y no aplica el respaldo |
 
 Los flags `--host`, `--port` y `--modelo` pisan esas variables.
 
@@ -88,7 +95,26 @@ python scripts/deployment/exportar.py --data-dir data/raw
 
 `exportar.py` entrena con TASS y mide otra vez la transferencia al dominio. Esas etiquetas de Rock al Parque no entran al ajuste.
 
-Con Docker, después de tener el artefacto:
+### Pesos de RoBERTuito
+
+La red no entra en Git: el zip pesa 385 MB. Vive en Google Drive, con la misma idea que los Excel del corpus. En el repositorio quedan el identificador del archivo y esta huella SHA-256:
+
+```text
+2e11666a75f70c32dedc9b5502b18259d6358219a975d146008de9532ce7bac9
+```
+
+Esa huella es la de `robertuito_entrenado.zip`. Quien clona el repo lo obtiene así:
+
+```bash
+pip install gdown
+pip install -e ".[nlp]"
+python scripts/deployment/descargar_modelo.py
+python scripts/deployment/servir.py
+```
+
+El script descarga el zip, comprueba el SHA-256 y lo descomprime en `models/robertuito_entrenado/`. Esa carpeta está en `.gitignore`. Al arrancar sin `--modelo`, el servicio ve esa carpeta y carga la red en el procesador. Si la carpeta no está, o si no se llegó a descargar, el mismo comando carga `models/sentimiento_logreg.joblib`.
+
+Con Docker se sirve la regresión logística. La imagen no trae `torch` ni el zip:
 
 ```bash
 docker build -t rockalparque-sentimiento .
@@ -99,10 +125,10 @@ docker run --rm -p 8000:8000 rockalparque-sentimiento
 
 No hay archivo de configuración aparte del artefacto y de las tres variables de arriba. El servicio asume que se ejecuta desde la raíz del repositorio, porque la ruta por defecto del modelo es relativa.
 
-Para apuntar a otra copia del modelo:
+Para forzar la regresión logística aunque RoBERTuito esté descargado:
 
 ```bash
-MODELO_PATH=models/sentimiento_logreg.joblib python scripts/deployment/servir.py
+python scripts/deployment/servir.py --modelo models/sentimiento_logreg.joblib
 ```
 
 ### Instrucciones de uso
@@ -126,13 +152,21 @@ curl -s http://127.0.0.1:8000/clasificar \
   -d '{"texto": "odio este evento, pésimo y horrible"}'
 ```
 
-La polaridad usa las mismas etiquetas del resto del proyecto: `N` negativo, `NEU` neutro, `P` positivo. La probabilidad más alta es la clase devuelta. Con frases explícitas el modelo se decide (por ejemplo, «genial» queda en `P` y «pésimo y horrible» en `N`). Con un comentario indirecto, como «qué buen festival, vuelvo el otro año», las tres probabilidades quedan cerca y la clase puede salir `NEU`: el F1 macro de 0,4875 ya avisaba de ese límite, y es la razón por la que RoBERTuito sigue siendo el modelo analítico.
+La polaridad usa las mismas etiquetas del resto del proyecto: `N` negativo, `NEU` neutro, `P` positivo. La probabilidad más alta es la clase devuelta. Con RoBERTuito, «qué buen festival, vuelvo el otro año» sale `P` y «publican el horario de las bandas» sale `NEU`. Con la regresión logística esas frases quedan cerca entre las tres clases: el F1 macro de 0,4875 es el límite de ese respaldo.
+
+### Costos
+
+| Escenario | Costo | Qué incluye |
+|---|---|---|
+| Esta máquina, el prototipo de la entrega | 0 | El proceso en `127.0.0.1:8000`. RoBERTuito clasifica un comentario en el procesador en una fracción de segundo. |
+| Google Drive, el zip de 385 MB | 0 dentro de la cuota de una cuenta de Google | Solo guarda el archivo. No responde peticiones. |
+| Un servidor público encendido todo el día | No cabe en un plan gratis de 512 MB de RAM | La red pide alrededor de 2 GB. Esos planes apagan el proceso o no llegan a cargar los pesos. Por eso la entrega no publica la API. |
 
 ### Instrucciones de mantenimiento
 
 1. **Regenerar el artefacto** cuando cambie el corpus TASS o la limpieza de `limpiar_texto_svm`. Correr `scripts/deployment/exportar.py` y revisar que el F1 macro en dominio siga en el orden de 0,49. Si baja, el pipeline dejó de coincidir con la fase 3.
 2. **No reentrenar con los comentarios que clasifica el servicio.** Esos textos no tienen etiqueta humana. Meterlos al entrenamiento fijaría los errores del propio modelo.
-3. **Sustituir el estimador** el día que existan pesos de RoBERTuito: se conserva el mismo contrato (`/clasificar` devuelve `polaridad` y `probabilidades`) y se cambia la carga en `modelo.py`. Hasta entonces el metadato `nombre` tiene que seguir diciendo `tfidf-logreg-tass`, para no presentar la línea base como si fuera el Transformer.
+3. **Actualizar RoBERTuito** cuando haya un zip nuevo: se sube a Drive, se reemplaza `DRIVE_ID` y `SHA256` en `scripts/deployment/descargar_modelo.py`, y se vuelve a correr ese script. El contrato de `/clasificar` no cambia. El metadato `nombre` dice `robertuito` cuando el servicio cargó esa carpeta, y `tfidf-logreg-tass` cuando cargó el `.joblib`.
 4. **Parar el proceso** con Ctrl+C. No deja datos de comentarios en disco.
 5. **Probar el contrato** sin el corpus grande:
 

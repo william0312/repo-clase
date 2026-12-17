@@ -13,7 +13,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from rockalparque.despliegue.modelo import entrenar, guardar, cargar  # noqa: E402
+from rockalparque.despliegue.modelo import entrenar, guardar, cargar, resolver_modelo  # noqa: E402
 from rockalparque.despliegue.servicio import crear_servidor  # noqa: E402
 
 
@@ -46,6 +46,30 @@ class ModeloTest(unittest.TestCase):
     def test_rechaza_un_artefacto_inexistente(self):
         with self.assertRaises(FileNotFoundError):
             cargar(Path("/tmp/no-existe-sentimiento.joblib"))
+
+    def test_sin_robertuito_elige_la_regresion(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as carpeta:
+            base = Path(carpeta)
+            logreg = base / "sentimiento_logreg.joblib"
+            logreg.write_text("x", encoding="utf-8")
+            elegido = resolver_modelo(
+                None, robertuito=base / "robertuito_entrenado", logreg=logreg
+            )
+        self.assertEqual(elegido, logreg)
+
+    def test_con_config_elige_robertuito(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as carpeta:
+            base = Path(carpeta)
+            red = base / "robertuito_entrenado"
+            red.mkdir()
+            (red / "config.json").write_text("{}", encoding="utf-8")
+            logreg = base / "sentimiento_logreg.joblib"
+            elegido = resolver_modelo(None, robertuito=red, logreg=logreg)
+        self.assertEqual(elegido, red)
 
     def test_el_joblib_vuelve_a_cargar(self):
         import tempfile

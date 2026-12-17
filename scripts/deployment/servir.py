@@ -19,7 +19,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "src"))
 
-from rockalparque.despliegue.modelo import RUTA_POR_DEFECTO, cargar  # noqa: E402
+from rockalparque.despliegue.modelo import cargar, resolver_modelo  # noqa: E402
 from rockalparque.despliegue.servicio import crear_servidor  # noqa: E402
 
 
@@ -30,15 +30,23 @@ def main() -> None:
     parser.add_argument(
         "--modelo",
         type=Path,
-        default=Path(os.environ.get("MODELO_PATH", str(RUTA_POR_DEFECTO))),
+        default=None,
+        help="Ruta explícita. Si se omite, usa RoBERTuito si existe y, si no, el .joblib.",
     )
     args = parser.parse_args()
 
-    clasificador = cargar(args.modelo)
+    if args.modelo is not None:
+        ruta = args.modelo
+    elif os.environ.get("MODELO_PATH"):
+        ruta = Path(os.environ["MODELO_PATH"])
+    else:
+        ruta = resolver_modelo()
+
+    clasificador = cargar(ruta)
     servidor = crear_servidor(clasificador, args.host, args.port)
     print(
         f"Clasificador {clasificador.metadata.get('nombre')} en "
-        f"http://{args.host}:{args.port}  (modelo: {args.modelo})",
+        f"http://{args.host}:{args.port}  (modelo: {ruta})",
         flush=True,
     )
     try:

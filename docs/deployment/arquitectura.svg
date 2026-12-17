@@ -31,10 +31,10 @@
   <text x="634" y="166" class="cuerpo caja-oscura-texto">127.0.0.1:8000</text>
 
   <rect class="caja" x="300" y="250" width="250" height="128" rx="6"/>
-  <text x="316" y="282" class="titulo">Pipeline</text>
-  <text x="316" y="306" class="cuerpo">1. Limpieza TF-IDF</text>
-  <text x="316" y="326" class="cuerpo">2. TF-IDF, n-gramas 1 y 2</text>
-  <text x="316" y="346" class="cuerpo">3. Regresión logística</text>
+  <text x="316" y="282" class="titulo">Clasificación</text>
+  <text x="316" y="306" class="cuerpo">RoBERTuito, si la carpeta existe</text>
+  <text x="316" y="326" class="cuerpo">Si no, TF-IDF y</text>
+  <text x="316" y="346" class="cuerpo">regresión logística</text>
 
   <rect class="caja" x="618" y="250" width="330" height="128" rx="6"/>
   <text x="634" y="282" class="titulo">Respuesta</text>
@@ -44,9 +44,9 @@
 
   <rect class="caja" x="32" y="250" width="200" height="128" rx="6"/>
   <text x="48" y="282" class="titulo">Artefacto</text>
-  <text x="48" y="306" class="cuerpo">models/sentimiento_</text>
-  <text x="48" y="326" class="cuerpo">logreg.joblib</text>
-  <text x="48" y="346" class="cuerpo">entrenado con TASS 2020</text>
+  <text x="48" y="306" class="cuerpo">models/robertuito_</text>
+  <text x="48" y="326" class="cuerpo">entrenado, o el .joblib</text>
+  <text x="48" y="346" class="cuerpo">si esa carpeta no está</text>
 
   <path class="flecha" d="M232 138 H300" marker-end="url(#punta)"/>
   <path class="flecha" d="M550 138 H618" marker-end="url(#punta)"/>

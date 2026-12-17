@@ -72,7 +72,7 @@ python scripts/deployment/clasificar.py "excelente noche increíble me encantó 
 python scripts/deployment/servir.py
 ```
 
-El servicio de la fase 4 carga el artefacto ya versionado en `models/`. La documentación de infraestructura, código y uso está en `docs/deployment/deploymentdoc.md`.
+El servicio de la fase 4 carga RoBERTuito si `models/robertuito_entrenado/` existe y, si no, la regresión logística de `models/`. La documentación de infraestructura, código y uso está en `docs/deployment/deploymentdoc.md`.
 
 Los archivos no se versionan en Git (`data/` está en `.gitignore`): se reconstruyen con ese script y cada descarga se valida contra un SHA-256 registrado. Así el repositorio no duplica datos de terceros ni comentarios de usuarios, y cualquier persona obtiene exactamente las mismas versiones.
 
