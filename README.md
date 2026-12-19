@@ -43,6 +43,11 @@ src/                        Código fuente del proyecto (paquete Python)
 | Despliegue | Prototipo local — fase 4 |
 | Aceptación | Completo — `docs/acceptance/exit_report.md` |
 
+## Video de presentación
+
+La presentación del proyecto (8 diapositivas, 3:05, con narración) está en
+[`videos/presentacion_rock_al_parque.mp4`](videos/presentacion_rock_al_parque.mp4).
+
 ## Equipo
 
 - William Mora

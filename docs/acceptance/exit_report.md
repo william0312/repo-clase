@@ -108,6 +108,14 @@ Queda abierto ampliar la muestra etiquetada, reportar el acuerdo entre anotadore
 4. La evaluación de los pesos guardados (F1 macro 0,7201 en los 586) vigila el artefacto. La cifra de generalización sigue siendo 0,7588 en los 116 comentarios no vistos.
 5. El resultado es descriptivo. Cubre comentarios públicos de YouTube recuperados con un tope de videos y de comentarios por video. No representa a quienes fueron al festival y no identifica la causa de una valoración.
 
+## Presentación del proyecto
+
+La sustentación en video está en
+[`videos/presentacion_rock_al_parque.mp4`](../../videos/presentacion_rock_al_parque.mp4):
+ocho diapositivas en 3:05, con la narración de William Mora y Jorge Esau Tierradentro.
+El video cubre el problema, los datos, el modelo, los errores por clase, la comparación
+entre ediciones y los entregables.
+
 ## Agradecimientos
 
 El trabajo lo hicieron William Mora y Jorge Esau Tierradentro, en el curso Metodologías Ágiles para el Desarrollo de Proyectos de Machine Learning (2026-2) de la Universidad Nacional de Colombia.
